@@ -1,0 +1,69 @@
+<!doctype html>
+
+
+/* Typing effect for the special line */
+.special{font-weight:700;color:var(--accent);font-size:clamp(18px,2.6vw,28px);margin-top:12px;white-space:nowrap;overflow:hidden;border-right:3px solid rgba(255,255,255,0.12);width:0;animation: typing 4s steps(28,end) forwards, blink 1s step-end infinite 4s;}
+@keyframes typing{from{width:0;} to{width:100%;}}
+@keyframes blink{50%{border-color:transparent;} }
+
+
+/* small footer instruction */
+.hint{font-size:12px;color:rgba(255,255,255,0.45);margin-top:10px}
+
+
+/* responsive tweaks */
+@media (max-width:520px){
+.heart{width:110px;height:110px}
+.message{padding:18px;}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+<!-- moving heart -->
+<div class="heart-wrap" aria-hidden="true">
+<div class="heart-glow pulse">
+<!-- soft glow svg (bigger, blurred) -->
+<svg viewBox="0 0 32 29" xmlns="http://www.w3.org/2000/svg">
+<path d="M23.6 0c-2.9 0-4.6 1.7-5.6 3.1C16.9 1.7 15.2 0 12.3 0 7.4 0 4 4.3 4 8.8 4 16.5 16 25 16 25s12-8.5 12-16.2C28 4.3 24.6 0 19.7 0z" fill="url(#g)"/>
+<defs>
+<linearGradient id="g" x1="0" x2="1">
+<stop offset="0%" stop-color="#ff9aa2"/>
+<stop offset="100%" stop-color="#ff5370"/>
+</linearGradient>
+</defs>
+</svg>
+</div>
+
+
+<div class="heart pulse" role="img" aria-label="trái tim">
+<!-- crisp svg heart -->
+<svg viewBox="0 0 32 29" xmlns="http://www.w3.org/2000/svg">
+<path d="M23.6 0c-2.9 0-4.6 1.7-5.6 3.1C16.9 1.7 15.2 0 12.3 0 7.4 0 4 4.3 4 8.8 4 16.5 16 25 16 25s12-8.5 12-16.2C28 4.3 24.6 0 19.7 0z" fill="#ff5370"/>
+</svg>
+</div>
+</div>
+
+
+<!-- message layer -->
+<div class="message">
+<h1>Gửi dành cho Ebe Thuhien 💌</h1>
+<p>Một trái tim nhỏ đang bay giữa bầu trời — và lời nhắn từ anh:</p>
+<div class="special" id="special">Yêu ebe thuhien của anh</div>
+<div class="hint">Tải file này (index.html) lên GitHub và bật GitHub Pages để hiển thị.</div>
+</div>
+</div>
+
+
+<script>
+// small accessibility enhancement: re-run typing when user focuses the special text
+const special = document.getElementById('special');
+special.addEventListener('focus', ()=>{
+special.style.animation = 'none';
+// force reflow
+void special.offsetWidth;
+special.style.animation = 'typing 4s steps(28,end) forwards, blink 1s step-end infinite 4s';
+});
+</script>
+</body>
+</html>
